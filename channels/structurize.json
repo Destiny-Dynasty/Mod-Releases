@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-structurize-1.0.0-port",
+  "published_at": "2026-12-01T08:36:54Z",
+  "assets": [
+    {
+      "name": "structurize-1.0.0-port.jar",
+      "size": 997709,
+      "digest": "sha256:951298df8a9db6ba574690ad9ad7261b0abcb6c4d56153001a9f77facbbb4b1b",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-structurize-1.0.0-port/structurize-1.0.0-port.jar"
+    }
+  ]
+}

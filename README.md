@@ -27,6 +27,17 @@ La sincronización también puede repetirse manualmente desde Actions; es idempo
 Cada mod tiene su propio canal; no debe utilizarse `/releases/latest` de este
 repositorio compartido para actualizar un mod individual.
 
+
+### Qué poner en la descripción
+
+- **Cambios principales.** Resume las novedades y correcciones de esta versión. Señala los cambios de compatibilidad o instalación que afecten a los jugadores.
+- **Requisitos para compilar.** Indica el JDK, la herramienta de build y las dependencias necesarias con sus versiones. Añade el commit de origen y el comando de compilación si se pueden compartir.
+- **Contenido de la release.** Enumera el nombre y la función de cada archivo, la versión de Minecraft, el loader y las dependencias para jugar. Incluye el SHA-256 del JAR y los avisos de licencia que correspondan.
+
+Prepara las notas antes de publicar. Para Destiny Dynasty, usa el proceso de firma del repo del mod. Adjunta aquí únicamente el JAR cliente y guarda el JAR servidor en el repo privado. Verifica que el servidor y el cliente sean compatibles antes de actualizar el canal estable.
+
+El paso a paso está en [AGENTS.md](AGENTS.md).
+
 ## Launcher
 
 En una definición de variante del repositorio Modpack:

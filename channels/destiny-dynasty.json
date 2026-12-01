@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-dynasty-0.23.15",
-  "published_at": "2026-12-01T18:47:43Z",
+  "tag_name": "mod-destiny-dynasty-0.23.16",
+  "published_at": "2026-12-01T20:41:56Z",
   "assets": [
     {
-      "name": "destiny-dynasty-0.23.15.jar",
-      "size": 39686006,
-      "digest": "sha256:3f1b92066243952feb330611c9c6aac5c2051e62cebe365d6b90203cd4cb7106",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-dynasty-0.23.15/destiny-dynasty-0.23.15.jar"
+      "name": "destiny-dynasty-0.23.16.jar",
+      "size": 39689555,
+      "digest": "sha256:aa89b678623608e326528a9da5633065a07637a5afe2545cd434c6bb58a11be9",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-dynasty-0.23.16/destiny-dynasty-0.23.16.jar"
     }
   ]
 }

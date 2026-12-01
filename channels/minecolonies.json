@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-minecolonies-1.0.0-port",
+  "published_at": "2026-12-01T08:37:26Z",
+  "assets": [
+    {
+      "name": "minecolonies-1.0.0-port.jar",
+      "size": 72405669,
+      "digest": "sha256:71ed9fcf0fc1527a5d772408402613ec2f4d2ad1181fbe61403eb9e82a01127e",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-minecolonies-1.0.0-port/minecolonies-1.0.0-port.jar"
+    }
+  ]
+}

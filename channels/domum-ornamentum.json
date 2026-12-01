@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-domum-ornamentum-1.0.0-port",
+  "published_at": "2026-12-01T08:36:38Z",
+  "assets": [
+    {
+      "name": "domum-ornamentum-1.0.0-port.jar",
+      "size": 924121,
+      "digest": "sha256:2c6afd526089cc79998725af8302bd7ed54536e033c4cfc943dfc519aa4f54aa",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-domum-ornamentum-1.0.0-port/domum-ornamentum-1.0.0-port.jar"
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-sable-2.0.6+fabric.1.20.1.2",
-  "published_at": "2026-12-01T10:41:41Z",
+  "tag_name": "mod-sable-2.0.6+fabric.1.20.1.3",
+  "published_at": "2026-12-02T20:42:44Z",
   "assets": [
     {
-      "name": "sable-2.0.6-fabric.1.20.1.2.jar",
-      "size": 37789104,
-      "digest": "sha256:1adcc1e13d5ebadbb0d3bc8af267f09493a15034daf6947546a13614142995c5",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-sable-2.0.6%2Bfabric.1.20.1.2/sable-2.0.6-fabric.1.20.1.2.jar"
+      "name": "sable-2.0.6-fabric.1.20.1.3.jar",
+      "size": 37789151,
+      "digest": "sha256:a3da15f22c88b1ee236895c29cc613706b7f40bf7c9e53c5a0b71c9840e0b482",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-sable-2.0.6%2Bfabric.1.20.1.3/sable-2.0.6-fabric.1.20.1.3.jar"
     }
   ]
 }

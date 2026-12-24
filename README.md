@@ -94,3 +94,5 @@ Escribe la descripción en el borrador o pásala con `-NotesFile notas.md` a `to
 El anuncio se ejecuta tras sincronizar el canal en el evento `release.published`. Los borradores, las prereleases, las ediciones posteriores, las sincronizaciones manuales y las reejecuciones no envían mensajes. Si publicas desde otra automatización, usa credenciales autorizadas que generen el evento de publicación. Evita mantener un segundo envío local.
 
 El administrador configura una vez el secreto de Actions `DISCORD_UPDATES_WEBHOOK` en Mod-Releases. La identidad se configura en Discord. **Check Discord integration** valida el webhook con una consulta de lectura. Para las pruebas locales usa `node --test tools/discord-news.test.mjs` con Node 22 o superior, sin credenciales.
+
+Para incluir cambios privados en la misma tarjeta, genera el bloque en el repositorio privado del mod y usa allí las funciones `cards` y `deliver` de `tools/discord-news.mjs` desde Actions con el mismo secreto. El título `## Para el staff` añade una separación visual. Omite los delimitadores en la release pública para evitar duplicados. El candado es visual y no restringe quién lee el canal de Discord.

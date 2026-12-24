@@ -36,7 +36,8 @@ export function cards(release) {
   const text = lines.slice(markers[0] + 1, markers[1]).join('\n')
     .replace(/^### Novedades de la .*$/gm, '')
     .replace(/^#{1,6}\s+([^\n]+)/gm, '### $1').trim()
-  if (!text || /^### Para el staff\s*$/im.test(text)) throw Error('Bloque vacío o reservado al staff.')
+  if (!text) throw Error('Bloque vacío.')
+  if ((text.match(/^### Para el staff[ \t]*$/gim) || []).length > 1) throw Error('Agrupa las notas del staff en un solo apartado.')
   const [name, color] = styles.get(id) ?? [id.replaceAll('-', ' ').replace(/\b[a-z]/g, c => c.toUpperCase()), 0x59b9be]
   const link = 'https://github.com/Destiny-Dynasty/Mod-Releases/releases/tag/' + encodeURIComponent(release.tag_name)
   const display = content => ({type: 10, content})
@@ -45,7 +46,10 @@ export function cards(release) {
     components: [{type: 17, accent_color: color, components: [
       display('## ' + name + '  ·  ' + version + (pages.length > 1 ? '  (' + (i+1) + '/' + pages.length + ')' : '')),
       {type: 14, divider: true, spacing: 1},
-      display(part),
+      ...part.split(/(?=^### Para el staff[ \t]*$)/im).flatMap((section, index) => [
+        ...(index ? [{type: 14, divider: true, spacing: 2}] : []),
+        display(section.trim().replace(/^### Para el staff[ \t]*$/im, '### 🔒 Para el staff'))
+      ]),
       {type: 14, divider: true, spacing: 1},
       display('-# ' + id + '   ·   [Ver versión en GitHub](' + link + ')')
     ]}]

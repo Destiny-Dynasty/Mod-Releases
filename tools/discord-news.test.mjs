@@ -9,7 +9,7 @@ const hook = 'https://discord.com/api/webhooks/' + '123/example'
 test('opt-in exclusivo de releases estables', () => {
   for (const attrs of [{draft:true},{prerelease:true},{body:'normal'},{tag_name:'v1'}])
     assert.deepEqual(cards({...release,...attrs}), [])
-  for (const body of [start, end+'\n'+start, release.body+ '\n'+end, start+'\n## Para el staff\n'+end])
+  for (const body of [start, end+'\n'+start, release.body+ '\n'+end, start+'\n'+end])
     assert.throws(() => cards({...release,body}))
 })
 test('V2 respeta identidad, filtra el bloque y desactiva menciones', () => {
@@ -53,4 +53,10 @@ test('reintenta solo el límite de frecuencia y solicita componentes', async () 
 test('rechaza otros destinos y oculta el token en errores', async () => {
   await assert.rejects(deliver([null],hook.replace('discord.com','discord.com.example')),/formato/)
   await assert.rejects(deliver([null],hook,async () => { throw Error(hook) }),e => !e.message.includes('example'))
+})
+test('la sección del staff tiene separador propio', () => {
+  const body = [start,'- Cambio','## Para el staff','- Privado',end].join('\n')
+  const parts = cards({...release,body})[0].components[0].components
+  assert.equal(parts[3].type,14)
+  assert.equal(parts[4].content,'### 🔒 Para el staff\n- Privado')
 })

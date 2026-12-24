@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-banking-server-1.0.0-rc.2",
+  "published_at": "2026-12-24T01:03:52Z",
+  "assets": [
+    {
+      "name": "destiny-banking-server-1.0.0-rc.2.jar",
+      "size": 105340,
+      "digest": "sha256:28c74cea492fdb06f65e76507a2f16a8af26eea2e7be57127e7c2bcaf7e20190",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-banking-server-1.0.0-rc.2/destiny-banking-server-1.0.0-rc.2.jar"
+    }
+  ]
+}

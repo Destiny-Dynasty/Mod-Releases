@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-ui-0.1.17",
+  "published_at": "2026-12-24T05:08:28Z",
+  "assets": [
+    {
+      "name": "destiny-ui-0.1.17.jar",
+      "size": 6676321,
+      "digest": "sha256:8a9280d17b6b759da85ff54e9cd2dd0c5f9d41df644a1549809610df67eb4440",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-ui-0.1.17/destiny-ui-0.1.17.jar"
+    }
+  ]
+}

@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$RepositoryRoot,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9][a-z0-9-]{0,63}$')][string]$ModId,
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+[0-9A-Za-z.+_-]*$')][string]$Version,
-    [Parameter(Mandatory)][string]$JarPath
+    [Parameter(Mandatory)][string]$JarPath,
+    [string]$NotesFile
 )
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Resolve-Path -LiteralPath $RepositoryRoot).Path)
@@ -50,6 +51,11 @@ if ($asset.Count -eq 0) {
     if ($asset.Count -ne 1) { throw 'GitHub did not confirm the compiled JAR checksum.' }
 }
 if ($release.draft) {
+    if ($NotesFile) {
+        $notesPath = (Resolve-Path -LiteralPath $NotesFile).Path
+        & gh release edit $tag --repo $repository --notes-file $notesPath
+        if ($LASTEXITCODE) { throw 'Could not update draft notes.' }
+    }
     & gh release edit $tag --repo $repository --draft=false --prerelease=false
     if ($LASTEXITCODE) { throw 'Could not publish mod release. The channel remains unchanged.' }
 }

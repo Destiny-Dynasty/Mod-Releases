@@ -1,0 +1,24 @@
+name: Check Discord integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/discord-news*.mjs
+      - .github/workflows/check-discord.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --test tools/discord-news.test.mjs
+      - name: Verify webhook without posting
+        if: github.ref == 'refs/heads/main'
+        env:
+          DISCORD_UPDATES_WEBHOOK: ${{ secrets.DISCORD_UPDATES_WEBHOOK }}
+        run: node tools/discord-news.mjs --check

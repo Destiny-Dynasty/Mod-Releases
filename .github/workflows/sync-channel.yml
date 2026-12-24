@@ -25,3 +25,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: ./tools/Sync-ModChannel.ps1 -ReleaseTag $env:RELEASE_TAG
+  discord:
+    needs: sync
+    if: github.event_name == 'release' && !github.event.release.prerelease && github.run_attempt == 1 && contains(github.event.release.body, '<!-- discord:start -->')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Announce opted-in changes
+        env:
+          DISCORD_UPDATES_WEBHOOK: ${{ secrets.DISCORD_UPDATES_WEBHOOK }}
+        run: node tools/discord-news.mjs

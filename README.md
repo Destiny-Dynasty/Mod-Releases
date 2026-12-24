@@ -74,3 +74,23 @@ cubre las herramientas de publicación, no concede una licencia nueva a los JAR.
 
 La primera build de Destiny Dynasty se importa del pack existente; no representa una
 compilación nueva del HEAD privado.
+
+## Anuncios opcionales en Discord
+
+Al publicar una versión estable en este repositorio, GitHub Actions anuncia solo el texto situado entre estas dos líneas en la descripción de la release. Cada mod recibe su propia tarjeta con el nombre, la versión, los cambios y un enlace. Puedes incluir el bloque en **Cambios principales**.
+
+```md
+<!-- discord:start -->
+### Novedades
+- Ahora puedes guardar tus destinos favoritos.
+
+### Correcciones
+- Se conserva la selección al volver del mapa.
+<!-- discord:end -->
+```
+
+Escribe la descripción en el borrador o pásala con `-NotesFile notas.md` a `tools/Publish-ModRelease.ps1`. Sin delimitadores se omite Discord. Todo el archivo de notas es público, incluso fuera del bloque. Nunca incluyas información privada. El nombre y el color de la tarjeta se deducen del ID del mod o de su entrada en `tools/discord-news.mjs`.
+
+El anuncio se ejecuta tras sincronizar el canal en el evento `release.published`. Los borradores, las prereleases, las ediciones posteriores, las sincronizaciones manuales y las reejecuciones no envían mensajes. Si publicas desde otra automatización, usa credenciales autorizadas que generen el evento de publicación. Evita mantener un segundo envío local.
+
+El administrador configura una vez el secreto de Actions `DISCORD_UPDATES_WEBHOOK` en Mod-Releases. La identidad se configura en Discord. **Check Discord integration** valida el webhook con una consulta de lectura. Para las pruebas locales usa `node --test tools/discord-news.test.mjs` con Node 22 o superior, sin credenciales.

@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-banking-1.0.0-rc.3",
-  "published_at": "2026-12-24T02:33:37Z",
+  "tag_name": "mod-destiny-banking-1.0.0-rc.4",
+  "published_at": "2026-12-24T05:16:37Z",
   "assets": [
     {
-      "name": "destiny-banking-1.0.0-rc.3.jar",
-      "size": 4391013,
-      "digest": "sha256:0942a7cbf29168d6fc95066d446d2a3e604cedeeb780dbbff3e54366cfc3e651",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-banking-1.0.0-rc.3/destiny-banking-1.0.0-rc.3.jar"
+      "name": "destiny-banking-1.0.0-rc.4.jar",
+      "size": 4401472,
+      "digest": "sha256:9a332df8d054c734db020957f7e75ae91ed26887beb9e44b9bb08b210642cd16",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-banking-1.0.0-rc.4/destiny-banking-1.0.0-rc.4.jar"
     }
   ]
 }

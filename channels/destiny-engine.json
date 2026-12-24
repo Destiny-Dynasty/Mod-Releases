@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-engine-0.3.0-alpha.4",
+  "published_at": "2026-12-24T00:52:18Z",
+  "assets": [
+    {
+      "name": "destiny-engine-0.3.0-alpha.4.jar",
+      "size": 95150,
+      "digest": "sha256:22e219be228ba1d8ef1a8cc8e2c2ce5f11b58180c418ae850eccb31f33d7662a",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-engine-0.3.0-alpha.4/destiny-engine-0.3.0-alpha.4.jar"
+    }
+  ]
+}

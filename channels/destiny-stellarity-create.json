@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-stellarity-create-1.0.0+1.20.1",
+  "published_at": "2026-12-25T10:16:26Z",
+  "assets": [
+    {
+      "name": "destiny-stellarity-create-1.0.0-1.20.1.jar",
+      "size": 3381,
+      "digest": "sha256:3a324052aa6308a05a0e12b93b5c465a8d8cbacddba7f0d0f39ef0ac1ee30616",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-stellarity-create-1.0.0%2B1.20.1/destiny-stellarity-create-1.0.0-1.20.1.jar"
+    }
+  ]
+}

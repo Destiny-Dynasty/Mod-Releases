@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-aeronautics-1.3.2+fabric.1.20.1.7",
-  "published_at": "2026-12-23T05:56:39Z",
+  "tag_name": "mod-aeronautics-1.3.2+fabric.1.20.1.13",
+  "published_at": "2026-12-25T10:15:39Z",
   "assets": [
     {
-      "name": "aeronautics-1.3.2-fabric.1.20.1.7.jar",
-      "size": 30058021,
-      "digest": "sha256:0dc8380bafe9ac9d2330a77780f73e2833c17caba156f3a9390014ef3d68fc4c",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-aeronautics-1.3.2%2Bfabric.1.20.1.7/aeronautics-1.3.2-fabric.1.20.1.7.jar"
+      "name": "aeronautics-1.3.2-fabric.1.20.1.13.jar",
+      "size": 30098509,
+      "digest": "sha256:4e2f4f19e1f3f1189b62448ebfb4136cc72293d6efc65065406bad99ce1f2f9c",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-aeronautics-1.3.2%2Bfabric.1.20.1.13/aeronautics-1.3.2-fabric.1.20.1.13.jar"
     }
   ]
 }

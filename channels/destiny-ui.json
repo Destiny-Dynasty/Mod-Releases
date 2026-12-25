@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-ui-0.1.17",
-  "published_at": "2026-12-24T05:08:28Z",
+  "tag_name": "mod-destiny-ui-0.1.19",
+  "published_at": "2026-12-25T12:58:17Z",
   "assets": [
     {
-      "name": "destiny-ui-0.1.17.jar",
-      "size": 6676321,
-      "digest": "sha256:8a9280d17b6b759da85ff54e9cd2dd0c5f9d41df644a1549809610df67eb4440",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-ui-0.1.17/destiny-ui-0.1.17.jar"
+      "name": "destiny-ui-0.1.19.jar",
+      "size": 8553961,
+      "digest": "sha256:47d1e11a82fc6055e0b438d023acb26315fa82886978e9e1dbc64ded1344ba71",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-ui-0.1.19/destiny-ui-0.1.19.jar"
     }
   ]
 }

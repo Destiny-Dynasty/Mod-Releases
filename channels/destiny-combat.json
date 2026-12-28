@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-combat-0.2.11-ef20.14.17",
-  "published_at": "2026-11-12T00:53:46Z",
+  "tag_name": "mod-destiny-combat-0.2.12-ef20.14.17",
+  "published_at": "2026-12-28T12:11:39Z",
   "assets": [
     {
-      "name": "destiny-combat-0.2.11-ef20.14.17.jar",
-      "size": 3645120,
-      "digest": "sha256:852ed8285baf3710314bd2d2f02aac619736f4201c0b14811b53af9f38cadbd1",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-combat-0.2.11-ef20.14.17/destiny-combat-0.2.11-ef20.14.17.jar"
+      "name": "destiny-combat-0.2.12-ef20.14.17.jar",
+      "size": 3652294,
+      "digest": "sha256:4eeb34cf65b813fdd6d134123de2b285d1244d53d22497ee1677925494d0ab2d",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-combat-0.2.12-ef20.14.17/destiny-combat-0.2.12-ef20.14.17.jar"
     }
   ]
 }

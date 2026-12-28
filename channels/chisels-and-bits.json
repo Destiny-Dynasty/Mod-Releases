@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-chisels-and-bits-20.1.20-destiny.4",
+  "published_at": "2026-12-28T12:11:28Z",
+  "assets": [
+    {
+      "name": "chisels-and-bits-20.1.20-destiny.4.jar",
+      "size": 2097117,
+      "digest": "sha256:7dae14bbad832c3cccbaf720cbafb0116dc50fd6ca4b56096167bfb3ac74c535",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-chisels-and-bits-20.1.20-destiny.4/chisels-and-bits-20.1.20-destiny.4.jar"
+    }
+  ]
+}

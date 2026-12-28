@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-voxy-port-0.2.15-port.2.destiny.13",
-  "published_at": "2026-12-28T05:16:22Z",
+  "tag_name": "mod-voxy-port-0.2.15-port.2.destiny.14",
+  "published_at": "2026-12-28T10:53:18Z",
   "assets": [
     {
-      "name": "voxy-port-0.2.15-port.2.destiny.13.jar",
-      "size": 91108128,
-      "digest": "sha256:1f4e8a284c6d59ecbb0627d1dec0921c20559221bb9bafec26650d30c339fa1e",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-voxy-port-0.2.15-port.2.destiny.13/voxy-port-0.2.15-port.2.destiny.13.jar"
+      "name": "voxy-port-0.2.15-port.2.destiny.14.jar",
+      "size": 91115472,
+      "digest": "sha256:94c6b38a791b572ef2f110bd4dd9054077eecc4cab30c60920c127fe055386da",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-voxy-port-0.2.15-port.2.destiny.14/voxy-port-0.2.15-port.2.destiny.14.jar"
     }
   ]
 }

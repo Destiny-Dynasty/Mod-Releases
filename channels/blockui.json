@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-blockui-0.0.1-port",
-  "published_at": "2026-12-01T08:36:23Z",
+  "tag_name": "mod-blockui-0.0.3-port",
+  "published_at": "2026-12-28T05:10:54Z",
   "assets": [
     {
-      "name": "blockui-0.0.1-port.jar",
-      "size": 405530,
-      "digest": "sha256:57f8046886c45b2a47ec0ffe2f131f6bc4ac04fc3b4ad050cb66c34d4cd9e41a",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-blockui-0.0.1-port/blockui-0.0.1-port.jar"
+      "name": "blockui-0.0.3-port.jar",
+      "size": 408623,
+      "digest": "sha256:eb0dd57f56b5f638433a8c2613aec36905b25d03ccac265f2867585f2303f54a",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-blockui-0.0.3-port/blockui-0.0.3-port.jar"
     }
   ]
 }

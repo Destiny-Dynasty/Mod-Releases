@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-aeroworks-1.5.0-fabric.1.20.1.2",
+  "published_at": "2026-12-28T12:11:23Z",
+  "assets": [
+    {
+      "name": "aeroworks-1.5.0-fabric.1.20.1.2.jar",
+      "size": 756556,
+      "digest": "sha256:d031fd1b572072a0494e7e3bc8fb035e5fc00ecd6497e54f285a592c4e7c4f13",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-aeroworks-1.5.0-fabric.1.20.1.2/aeroworks-1.5.0-fabric.1.20.1.2.jar"
+    }
+  ]
+}

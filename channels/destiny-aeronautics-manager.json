@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-aeronautics-manager-1.4.0+1.20.1",
+  "published_at": "2026-12-28T05:21:52Z",
+  "assets": [
+    {
+      "name": "destiny-aeronautics-manager-1.4.0-1.20.1.jar",
+      "size": 198433,
+      "digest": "sha256:177f40463da63ee97d83d0e66c8666380c2613539ab44719df17ef643d9f17ed",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-aeronautics-manager-1.4.0%2B1.20.1/destiny-aeronautics-manager-1.4.0-1.20.1.jar"
+    }
+  ]
+}

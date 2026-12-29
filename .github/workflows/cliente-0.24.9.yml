@@ -1,0 +1,82 @@
+name: Publicar el cliente preliminar de Destiny Dynasty 0.24.9
+on:
+  push:
+    branches: [release/entrega-0.24.9]
+    paths: [.github/cliente-0.24.9.txt, .github/workflows/cliente-0.24.9.yml]
+permissions:
+  contents: write
+concurrency:
+  group: mod-release-channels
+  cancel-in-progress: false
+jobs:
+  cliente:
+    if: github.repository == 'Destiny-Dynasty/Mod-Releases' && github.event.repository.private == false && github.actor_id == '120839529'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: Destiny-Dynasty/Mod-Releases
+      ID: '501816854'
+      TAG: mod-destiny-dynasty-0.24.9
+      FILE: destiny-dynasty-0.24.9.jar
+      SHA: 40ccac44038681cdc4596e08013c1da84820ee01451d1347ce194e2d5a867efb
+      SIZE: '47912931'
+    steps:
+      - name: Comprobar el cliente firmado, las notas y el canal actual
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(gh api "repos/$REPO" --jq .private)" = false
+          gh api "repos/$REPO/contents/channels/destiny-dynasty.json?ref=main" -H 'Accept: application/vnd.github.raw+json' > canal.json
+          jq -e '.tag_name=="mod-destiny-dynasty-0.24.8" and .assets[0].digest=="sha256:d4c3493035103abd7ec5a4845ffccf76c7a513c5665a555690b00517e7f95c60"' canal.json
+          gh api "repos/$REPO/contents/.github/cliente-0.24.9.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notas.md
+          echo '916179d0544d9930a47c1bf5fdf8c8ac1c360b3b9e699e3e8358f4909d502887  notas.md' | sha256sum -c -
+          gh api "repos/$REPO/contents/.github/cliente-0.24.9.txt?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > partes
+          test "$(wc -l < partes)" = 54
+          : > "$FILE"
+          while read -r blob; do
+            [[ "$blob" =~ ^[a-f0-9]{40}$ ]]
+            gh api "repos/$REPO/git/blobs/$blob" -H 'Accept: application/vnd.github.raw+json' >> "$FILE"
+          done < partes
+          test "$(stat -c %s "$FILE")" = "$SIZE"
+          echo "$SHA  $FILE" | sha256sum -c -
+          test "$(unzip -p "$FILE" fabric.mod.json | jq -r '[.id,.version,.environment] | join(" ")')" = 'destinydynasty 0.24.9 client'
+          test "$(unzip -p "$FILE" destinydynasty.signer)" = '8314e8d8715b281cbd63625d8bd1e37cb8c3fbb3c08c53320e17264e8f88cedb'
+          jarsigner -verify "$FILE" > comprobacion.txt
+          grep -F 'jar verified.' comprobacion.txt
+      - name: Validar el único JAR y publicar como versión preliminar
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          fetch_release() {
+            gh api "repos/$REPO/releases/$ID" | jq -ec 'select((.id|tostring)==env.ID and .target_commitish=="main" and .tag_name==env.TAG and .author.login=="github-actions[bot]")'
+          }
+          asset_ok() {
+            jq -e '(.assets|length)==1 and .assets[0].name==env.FILE and (.assets[0].size|tostring)==env.SIZE and .assets[0].digest==("sha256:"+env.SHA) and .assets[0].state=="uploaded"' >/dev/null
+          }
+          draft=$(fetch_release)
+          if jq -e '.draft' <<< "$draft" >/dev/null; then
+            test "$(gh api "repos/$REPO/git/matching-refs/tags/$TAG" --jq length)" = 0
+            if jq -e '(.assets|length)==0' <<< "$draft" >/dev/null; then
+              gh api --method POST "https://uploads.github.com/repos/$REPO/releases/$ID/assets?name=$FILE" --input "$FILE" -H 'Content-Type: application/java-archive' | jq -e 'select(.name==env.FILE and (.size|tostring)==env.SIZE and .digest==("sha256:"+env.SHA)) | .id'
+            fi
+            for i in 1 2 3 4 5 6; do
+              draft=$(fetch_release)
+              if asset_ok <<< "$draft"; then break; fi
+              sleep 5
+            done
+            asset_ok <<< "$draft"
+            jq -e '.draft' <<< "$draft" >/dev/null
+            gh api --method PATCH "repos/$REPO/releases/$ID" -F body=@notas.md -F draft=false -F prerelease=true -f make_latest=false --jq .html_url
+          fi
+          for i in 1 2 3 4 5 6; do
+            if gh api "repos/$REPO/releases/tags/$TAG" | jq -ec 'select((.id|tostring)==env.ID and .draft==false and .prerelease==true and (.body|contains(env.SHA)))' | asset_ok; then
+              gh api "repos/$REPO/contents/channels/destiny-dynasty.json?ref=main" -H 'Accept: application/vnd.github.raw+json' > canal-posterior.json
+              cmp canal.json canal-posterior.json
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

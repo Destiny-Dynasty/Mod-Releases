@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destinykingdoms-0.3.0-studio.38-bridge.p0.3",
-  "published_at": "2026-12-28T23:43:02Z",
+  "tag_name": "mod-destinykingdoms-0.3.0-studio.40",
+  "published_at": "2026-12-29T02:35:16Z",
   "assets": [
     {
-      "name": "destinykingdoms-0.3.0-studio.38-bridge.p0.3.jar",
-      "size": 75461294,
-      "digest": "sha256:39858bc37268093178cf662557189460ad987fcbd0e2a05f89a0019e60d9a5e6",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destinykingdoms-0.3.0-studio.38-bridge.p0.3/destinykingdoms-0.3.0-studio.38-bridge.p0.3.jar"
+      "name": "destinykingdoms-0.3.0-studio.40.jar",
+      "size": 75967816,
+      "digest": "sha256:e989bafcb75d7ba01596583936ff855ccacb0588f018f0e62dcd96735fea90e5",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destinykingdoms-0.3.0-studio.40/destinykingdoms-0.3.0-studio.40.jar"
     }
   ]
 }

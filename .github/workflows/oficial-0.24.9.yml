@@ -1,0 +1,66 @@
+name: Activar el cliente firmado 0.24.9
+on:
+  push:
+    branches: [release/entrega-0.24.9]
+permissions:
+  contents: write
+concurrency:
+  group: mod-release-channels
+  cancel-in-progress: false
+jobs:
+  distribuir:
+    if: github.repository == 'Destiny-Dynasty/Mod-Releases' && github.event.repository.private == false && github.actor_id == '120839529' && github.event.before == 'e4ee67451d397470e9985ec6c9831f77d718d8ae'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: Destiny-Dynasty/Mod-Releases
+      ID: '501816854'
+      ASSET: '962617854'
+      TAG: mod-destiny-dynasty-0.24.9
+      FILE: destiny-dynasty-0.24.9.jar
+      SIZE: '47912931'
+      SHA: 40ccac44038681cdc4596e08013c1da84820ee01451d1347ce194e2d5a867efb
+      SYNC: c0fc11cd164a0132e396b0e4ccc4098e56eaeb9e837ad679e5fbcca375003d50
+    steps:
+      - name: Comprobar el canal, la descripción y el único JAR autorizado
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(gh api "repos/$REPO" --jq .private)" = false
+          gh api "repos/$REPO/contents/tools/Sync-ModChannel.ps1?ref=main" -H 'Accept: application/vnd.github.raw+json' > Sync-ModChannel.ps1
+          echo "$SYNC  Sync-ModChannel.ps1" | sha256sum -c -
+          gh api "repos/$REPO/releases/$ID" > release.json
+          jq -er 'select(.tag_name==env.TAG and .target_commitish=="main" and .draft==false and .author.login=="github-actions[bot]" and (.assets|length)==1) | .assets[0] | select((.id|tostring)==env.ASSET and .state=="uploaded" and .name==env.FILE and (.size|tostring)==env.SIZE and .digest==("sha256:"+env.SHA)) | .name' release.json
+          jq -j '.body' release.json > confirmed.md
+          case "$(sha256sum confirmed.md | cut -d' ' -f1)" in
+            916179d0544d9930a47c1bf5fdf8c8ac1c360b3b9e699e3e8358f4909d502887|46cf69ce8e38f83e3d98bef445586e861be6098e99a1805a0c421a08a0102e95) ;;
+            *) exit 1 ;;
+          esac
+          gh api "repos/$REPO/contents/.github/oficial-0.24.9.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > oficial.md
+          echo '46cf69ce8e38f83e3d98bef445586e861be6098e99a1805a0c421a08a0102e95  oficial.md' | sha256sum -c -
+          gh api "repos/$REPO/contents/channels/destiny-dynasty.json?ref=main" -H 'Accept: application/vnd.github.raw+json' | jq -e '(.tag_name=="mod-destiny-dynasty-0.24.8" and .assets[0].digest=="sha256:d4c3493035103abd7ec5a4845ffccf76c7a513c5665a555690b00517e7f95c60") or (.tag_name==env.TAG and .assets[0].digest==("sha256:"+env.SHA))'
+      - name: Pasar la versión preliminar a estable y confirmar la descarga
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if jq -e '.prerelease==true' release.json >/dev/null; then
+            gh api --method PATCH "repos/$REPO/releases/$ID" -F body=@oficial.md -F draft=false -F prerelease=false -f make_latest=true --jq .html_url
+          fi
+          for retry in 1 2 3 4 5 6; do
+            if gh api "repos/$REPO/releases/tags/$TAG" | jq -e '(.id|tostring)==env.ID and .draft==false and .prerelease==false and (.body|contains(env.SHA)) and (.body|contains("preliminar")|not) and (.assets|length)==1 and (.assets[0].id|tostring)==env.ASSET and .assets[0].digest==("sha256:"+env.SHA) and .assets[0].browser_download_url==("https://github.com/"+env.REPO+"/releases/download/"+env.TAG+"/"+env.FILE)' >/dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - name: Actualizar solo el canal de Destiny Dynasty con el script oficial
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sync = Join-Path $env:RUNNER_TEMP 'Sync-ModChannel.ps1'
+          if ((Get-FileHash -LiteralPath $sync -Algorithm SHA256).Hash -ine $env:SYNC) { throw 'Cambio en el script verificado' }
+          & $sync -ReleaseTag $env:TAG -Repository $env:REPO
+

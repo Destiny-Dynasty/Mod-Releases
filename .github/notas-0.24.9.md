@@ -1,0 +1,13 @@
+## Cambios principales
+
+- **Botín y experiencia.** Durante las pruebas de carga, los objetos y los orbes de experiencia quedan disponibles para los jugadores. Los personajes simulados quedan fuera de las clasificaciones.
+- **Actualización del cliente.** Cerrá el juego y pulsá **Jugar** en Destiny, Destiny Lite o Destiny Staff. El launcher actualiza el mod desde el canal compartido. Para conectarte, el cliente y el servidor deben usar la misma versión de Destiny Dynasty.
+
+## Requisitos para compilar
+
+Compilado desde el commit `600f03b4edd3c30f5df9f504e334cf2bdb526c6b` del repositorio privado con JDK 25, Gradle 9.7.1, Fabric Loom 1.18.4 y ProGuard 7.10.0. El entorno de compilación usa Fabric Loader 0.19.5 y Fabric API 0.92.12 para Minecraft 1.20.1, CustomNPCs Unofficial, CNPC Gecko Addon, GeckoLib, las API de permisos, voz y Distant Horizons y las dependencias fijadas en `tools/libs-lock.json`.
+
+## Contenido de la release
+
+- `destiny-dynasty-0.24.9.jar` es el cliente firmado para Minecraft 1.20.1 con Java 17 o superior, Fabric Loader 0.15.11 o superior y Fabric API. Usá los complementos incluidos en el modpack para jugar en el servidor. Evitá instalar una segunda copia del mod.
+- © 2026 Ángel M. Todos los derechos reservados. Licencia incluida en `META-INF/LICENSE.md`. Las bibliotecas incluidas mantienen sus propias licencias.

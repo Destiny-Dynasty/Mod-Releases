@@ -1,0 +1,33 @@
+name: Preparar borrador de destiny-dynasty 0.24.9
+on:
+  push:
+    branches: [release/entrega-0.24.9]
+    paths: [.github/notas-0.24.9.md]
+permissions:
+  contents: write
+concurrency:
+  group: mod-release-channels
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.repository == 'Destiny-Dynasty/Mod-Releases' && github.event.repository.private == false && github.actor_id == '120839529'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: Destiny-Dynasty/Mod-Releases
+      TAG: mod-destiny-dynasty-0.24.9
+      TARGET: 'main'
+    steps:
+      - name: Reservar la versión en borrador sin actualizar el canal ni el tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          test "$(gh api "repos/$REPO" --jq .private)" = false
+          gh api "repos/$REPO/contents/channels/destiny-dynasty.json?ref=main" -H 'Accept: application/vnd.github.raw+json' | jq -e '.tag_name=="mod-destiny-dynasty-0.24.8" and .assets[0].digest=="sha256:d4c3493035103abd7ec5a4845ffccf76c7a513c5665a555690b00517e7f95c60"'
+          test "$(gh api "repos/$REPO/git/matching-refs/tags/$TAG" --jq length)" = 0
+          gh api "repos/$REPO/contents/.github/notas-0.24.9.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notas.md
+          echo '05e508c363d56de0bb1dcbfd8896fe9f9cdf9244d82e0af79fca761cabce14bd  notas.md' | sha256sum -c -
+          gh api "repos/$REPO/releases?per_page=100" | jq -e 'all(.[]; .tag_name!=env.TAG)'
+          gh api "repos/$REPO/releases" --method POST -f tag_name="$TAG" -f target_commitish="$TARGET" -f name='destiny-dynasty 0.24.9' -F draft=true -F prerelease=false -F body=@notas.md | jq -er 'select(.draft==true and .tag_name==env.TAG and .target_commitish==env.TARGET and (.assets|length)==0) | .id'

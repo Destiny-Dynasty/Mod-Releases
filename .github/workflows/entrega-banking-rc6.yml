@@ -1,0 +1,148 @@
+name: Entregar Banking RC 6 para Core 0.24.8
+on:
+  push:
+    branches: [release/entrega-banking-rc6]
+permissions:
+  contents: write
+concurrency:
+  group: mod-release-channels
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.repository == 'Destiny-Dynasty/Mod-Releases' && github.event.repository.private == false && github.actor_id == '120839529' && github.event.before == '91d65704bd28c0567fc6186a748145c285b515f3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VISIBILITY: public
+      TARGET: 'main'
+      SYNC: c0fc11cd164a0132e396b0e4ccc4098e56eaeb9e837ad679e5fbcca375003d50
+      BEFORE_CHANNELS: '{"server":["mod-destiny-banking-server-1.0.0-rc.5","sha256:bc7893c6e8e51322e402c9d455621522ba6ca435f46b1f0c75b99a802758b080"],"client":["mod-destiny-banking-1.0.0-rc.4","sha256:9a332df8d054c734db020957f7e75ae91ed26887beb9e44b9bb08b210642cd16"]}'
+      ASSETS: '{"server":{"sha":"8b7f2cfda7ada4c1d529b8621e9ca5e29cbf1c8e1b1ed774a56a48cac92402f3","id":"destiny-banking-server","name":"destiny-banking-server-1.0.0-rc.6.jar","size":166010,"blob":"cc7d78d4e57142e426334e16b44bd7cabd795ef8","tag":"mod-destiny-banking-server-1.0.0-rc.6"},"client":{"sha":"2c5b9803a211a7d8080a80af943aef435cae12b332068324fa0c0ffbcbf3feb6","id":"destiny-banking","name":"destiny-banking-1.0.0-rc.6.jar","size":4401466,"blob":"a89e90605f42dcf78f9f88e7613cb75898923e4f","tag":"mod-destiny-banking-1.0.0-rc.6"}}'
+      RELEASES: '[{"tag":"mod-destiny-banking-server-1.0.0-rc.6","name":"destiny-banking-server 1.0.0-rc.6","sides":["server"],"notes":"### Cambios principales\n\nEl servidor vuelve a registrar `/banco` con Core 0.24.8. El adaptador reconoce las clases de permisos de esta versión y conserva el control ADMIN de los comandos de economía y conciliación. Se mantienen las reglas, el protocolo, el esquema 6 del libro y el historial de comprobantes.\n\nCon el servidor detenido, guardá el JAR anterior fuera de `mods/`, instalá una sola copia y volvé a iniciar. Conservá la base y su configuración.\n\nLa prueba de red con ambos JAR de Core 0.24.8 verificó un depósito de 100 Ryomas y el retiro de 100 monedas de bronce. Pasaron los diez GameTests en Java 17 y 21. Leé las notas de la otra variante antes de instalarla manualmente.\n\n### Requisitos para compilar\n\nJDK 25, Gradle 9.7.1, Fabric Loom 1.18.4, Minecraft 1.20.1, Fabric Loader 0.19.5, Fabric API 0.92.12, JAR de desarrollo de Core 0.24.8, SQLite JDBC 3.51.3.0, API y TCK del SDK de Destiny Bridge 1.0.0. Bytecode para Java 17. Commit de Destiny Banking `394fbaebaba9a728243310d99f42cc7a5dd45d0d`.\n\n### Contenido de la release\n\n- `destiny-banking-server-1.0.0-rc.6.jar` · servidor con SQLite externo · 166010 bytes · SHA-256 `8b7f2cfda7ada4c1d529b8621e9ca5e29cbf1c8e1b1ed774a56a48cac92402f3`\n- Minecraft 1.20.1 con Fabric Loader 0.15.11 o superior, Fabric API, Java 17 o superior y Destiny Core 0.24.8 en ambos lados. Instalá una sola copia de Banking por lado.\n- Conservá [SQLite JDBC 3.51.3.0](https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.51.3.0/sqlite-jdbc-3.51.3.0.jar) en `libraries/destinybanking/sqlite-jdbc-3.51.3.0.jar`. SHA-256 `3684ac5e9bd893cbe68eb0ac1708343f66be829b1d2b5ab317e783d05acd5aef`.\n- Destiny Dynasty. Todos los derechos reservados."},{"tag":"mod-destiny-banking-1.0.0-rc.6","name":"destiny-banking 1.0.0-rc.6","sides":["client"],"notes":"### Cambios principales\n\nEl cliente de Banking queda verificado con Core 0.24.8 y el servidor RC 6. El arreglo que recupera el acceso al banco está en el servidor. Se conservan la interfaz, el protocolo y las opciones de caja.\n\nPara actualizar Destiny, Lite o Staff, cerrá Minecraft y pulsá **Jugar** en el launcher. Al entrar, usá `/banco`.\n\nLa prueba de red con ambos JAR de Core 0.24.8 verificó un depósito de 100 Ryomas y el retiro de 100 monedas de bronce. Pasaron los diez GameTests en Java 17 y 21. Leé las notas de la otra variante antes de instalarla manualmente.\n\n### Requisitos para compilar\n\nJDK 25, Gradle 9.7.1, Fabric Loom 1.18.4, Minecraft 1.20.1, Fabric Loader 0.19.5, Fabric API 0.92.12, JAR de desarrollo de Core 0.24.8, SQLite JDBC 3.51.3.0, API y TCK del SDK de Destiny Bridge 1.0.0. Bytecode para Java 17. Commit de Destiny Banking `394fbaebaba9a728243310d99f42cc7a5dd45d0d`.\n\n### Contenido de la release\n\n- `destiny-banking-1.0.0-rc.6.jar` · cliente del modpack · 4401466 bytes · SHA-256 `2c5b9803a211a7d8080a80af943aef435cae12b332068324fa0c0ffbcbf3feb6`\n- Minecraft 1.20.1 con Fabric Loader 0.15.11 o superior, Fabric API, Java 17 o superior y Destiny Core 0.24.8 en ambos lados. Instalá una sola copia de Banking por lado.\n- Destiny Dynasty. Todos los derechos reservados."}]'
+    steps:
+      - name: Verificar los JAR, validar los borradores y publicar Banking RC 6
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import time
+          import zipfile
+          
+          os.chdir(os.environ['RUNNER_TEMP'])
+          repo = os.environ['GITHUB_REPOSITORY']
+          private = os.environ['VISIBILITY'] == 'private'
+          target = os.environ['TARGET']
+          assets = json.loads(os.environ['ASSETS'])
+          releases = json.loads(os.environ['RELEASES'])
+          previous = json.loads(os.environ['BEFORE_CHANNELS'])
+          
+          def api(path, *options, raw=False):
+              args = ['gh', 'api', f'repos/{repo}/{path}', *options]
+              if raw:
+                  args.extend(['-H', 'Accept: application/vnd.github.raw+json'])
+              data = subprocess.check_output(args)
+              return data if raw else json.loads(data)
+          
+          def check(ok, msg):
+              if not ok:
+                  raise SystemExit(msg)
+          
+          def channel(side):
+              m = assets[side]
+              ch = json.loads(api('contents/channels/'+m['id']+'.json?ref=main', raw=True))
+              check(len(ch['assets']) == 1 and (ch['tag_name'], ch['assets'][0]['digest']) in [
+                  tuple(previous[side]), (m['tag'], 'sha256:'+m['sha'])], 'Cambio inesperado de canal')
+          
+          check(json.loads(subprocess.check_output(['gh','api',f'repos/{repo}']))['private'] == private, 'Visibilidad inesperada')
+          if private:
+              check(api('commits/'+target)['sha'] == target, 'Falta el commit de origen')
+          else:
+              data = api('contents/tools/Sync-ModChannel.ps1?ref=main', raw=True)
+              check(hashlib.sha256(data).hexdigest() == os.environ['SYNC'], 'Cambió el script de canales')
+              pathlib.Path('Sync-ModChannel.ps1').write_bytes(data)
+              for side in assets:
+                  channel(side)
+          
+          for side, m in assets.items():
+              f = pathlib.Path(m['name'])
+              data = api('git/blobs/'+m['blob'], raw=True)
+              check(len(data) == m['size'] and hashlib.sha256(data).hexdigest() == m['sha'], 'No coincide '+f.name)
+              f.write_bytes(data)
+              with zipfile.ZipFile(f) as z:
+                  cfg = json.loads(z.read('fabric.mod.json'))
+                  check((cfg['id'],cfg['environment'],cfg['version']) == ('destinybanking',side,'1.0.0-rc.6'), 'Variante incorrecta')
+                  check(('com/destiny/banking/DestinyBank.class' in z.namelist()) == (side=='server'), 'Código de servidor incorrecto')
+                  check(('com/destiny/banking/BankScreen.class' in z.namelist()) == (side=='client'), 'Código de cliente incorrecto')
+                  check(z.testzip() is None, 'JAR corrupto')
+              print('Verificado', f.name, m['sha'], flush=True)
+          
+          def matches(rec, spec, complete):
+              if (rec['tag_name'] != spec['tag'] or rec['target_commitish'] != target or
+                  rec['author']['login'] != 'github-actions[bot]' or rec['prerelease'] != private or
+                  rec['name'] != spec['name'] or rec['body'].replace('\r\n','\n').strip()!=spec['notes'].strip()):
+                  return False
+              wanted = {assets[s]['name']:assets[s] for s in spec['sides']}
+              for f in rec['assets']:
+                  m = wanted.pop(f['name'], None)
+                  if not m or f['state'] != 'uploaded' or f['size'] != m['size'] or f['digest'] != 'sha256:'+m['sha']:
+                      return False
+                  if not rec['draft'] and f['browser_download_url'] != 'https://github.com/'+repo+'/releases/download/'+spec['tag']+'/'+m['name']:
+                      return False
+              return not wanted or not complete
+          
+          def confirm(path, spec, published):
+              for attempt in range(8):
+                  try:
+                      rec = api(path)
+                      if matches(rec, spec, True) and (not published or not rec['draft']):
+                          return rec
+                  except subprocess.CalledProcessError:
+                      pass
+                  time.sleep(4)
+              raise SystemExit('No se pudo verificar '+spec['tag'])
+          
+          slots = api('releases?per_page=100')
+          prepared = []
+          for spec in releases:
+              tag = spec['tag']
+              existing = [r for r in slots if r['tag_name'] == tag]
+              check(len(existing) <= 1, 'Hay más de un borrador')
+              if existing:
+                  rec = existing[0]
+              else:
+                  check(not api('git/matching-refs/tags/'+tag), 'La etiqueta ya existe')
+                  pathlib.Path('notes.md').write_text(spec['notes'])
+                  rec = api('releases','--method','POST','-f','tag_name='+tag,'-f','target_commitish='+target,
+                            '-f','name='+spec['name'],'-F','draft=true','-F','prerelease='+str(private).lower(),'-F','body=@notes.md')
+              check(matches(rec, spec, not rec['draft']), 'Revisar el borrador de '+tag)
+              available = [f['name'] for f in rec['assets']]
+              missing = [assets[s]['name'] for s in spec['sides'] if assets[s]['name'] not in available]
+              if missing:
+                  check(rec['draft'], 'No se cambian releases publicadas')
+                  subprocess.run(['gh','release','upload',tag,*missing,'--repo',repo], check=True)
+              path = 'releases/'+str(rec['id'])
+              confirm(path, spec, False)
+              print('Archivos de la release verificados', tag, flush=True)
+              prepared.append((path,spec))
+          for path, spec in prepared:
+              if not private:
+                  channel(spec['sides'][0])
+              rec = confirm(path, spec, False)
+              if rec['draft']:
+                  check(not api('git/matching-refs/tags/'+spec['tag']), 'La etiqueta ya existe')
+                  api(path,'--method','PATCH','-F','draft=false','-F','prerelease='+str(private).lower())
+              published = confirm('releases/tags/'+spec['tag'], spec, True)
+              print(published['html_url'], flush=True)
+      - name: Sincronizar únicamente los canales de Banking
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sync = Join-Path $env:RUNNER_TEMP 'Sync-ModChannel.ps1'
+          if ((Get-FileHash -LiteralPath $sync -Algorithm SHA256).Hash -ine $env:SYNC) { throw 'Cambio en el script de canales' }
+          foreach ($release in ($env:RELEASES | ConvertFrom-Json)) {
+            & $sync -ReleaseTag $release.tag -Repository $env:GITHUB_REPOSITORY
+          }

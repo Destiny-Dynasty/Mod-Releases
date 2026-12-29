@@ -1,0 +1,68 @@
+name: Preparar el cliente firmado 0.24.8
+on:
+  push:
+    branches: [release/entrega-0.24.8]
+    paths: [.github/entrega-0.24.8.txt]
+permissions:
+  contents: write
+concurrency:
+  group: preparar-destiny-dynasty-0.24.8
+  cancel-in-progress: false
+jobs:
+  borrador:
+    if: github.repository == 'Destiny-Dynasty/Mod-Releases' && github.event.repository.private == false && github.actor_id == '120839529'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: Destiny-Dynasty/Mod-Releases
+      TAG: mod-destiny-dynasty-0.24.8
+      FILE: destiny-dynasty-0.24.8.jar
+      SHA: d4c3493035103abd7ec5a4845ffccf76c7a513c5665a555690b00517e7f95c60
+    steps:
+      - name: Validar destino, cliente y notas de la versión
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$REPO" --jq .private)" = false
+          gh api "repos/$REPO/contents/channels/destiny-dynasty.json?ref=main" -H 'Accept: application/vnd.github.raw+json' | jq -e '.tag_name=="mod-destiny-dynasty-0.24.7" and .assets[0].digest=="sha256:b30e9973f70551b8b7f1e0892407d135bbfea4753309076346c6a7a964c65665"'
+          cd "$RUNNER_TEMP"
+          gh api "repos/$REPO/contents/.github/notas-0.24.8.md?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > notas.md
+          echo 'a94fc23e43f52780eaee4aa3746e4f742eccfbd333677a13c3bcf6409d7962f5  notas.md' | sha256sum -c -
+          gh api "repos/$REPO/contents/.github/entrega-0.24.8.txt?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > partes
+          test "$(wc -l < partes)" -le 80
+          : > "$FILE"
+          while read -r blob; do
+            [[ "$blob" =~ ^[a-f0-9]{40}$ ]]
+            gh api "repos/$REPO/git/blobs/$blob" -H 'Accept: application/vnd.github.raw+json' >> "$FILE"
+          done < partes
+          test "$(stat -c %s "$FILE")" = 47912854
+          echo "$SHA  $FILE" | sha256sum -c -
+          test "$(unzip -p "$FILE" fabric.mod.json | jq -r '[.id,.version,.environment] | join(" ")')" = 'destinydynasty 0.24.8 client'
+          test "$(unzip -p "$FILE" destinydynasty.signer)" = '8314e8d8715b281cbd63625d8bd1e37cb8c3fbb3c08c53320e17264e8f88cedb'
+      - name: Preparar un borrador sin cambiar el canal estable
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          slots=$(gh api "repos/$REPO/releases?per_page=100" | jq -ec '[.[] | select(.tag_name==env.TAG)] | if length>1 then error("duplicado") else . end')
+          if [ "$slots" = '[]' ]; then
+            test "$(gh api "repos/$REPO/git/matching-refs/tags/$TAG" --jq 'length')" = 0
+            gh api "repos/$REPO/releases" --method POST -f tag_name="$TAG" -f target_commitish=main -f name="destiny-dynasty 0.24.8" -F draft=true -F prerelease=false -F body=@notas.md > draft.json
+          else
+            jq -c '.[0]' <<< "$slots" > draft.json
+          fi
+          jq -e '.draft==true and .tag_name==env.TAG and .target_commitish=="main" and .prerelease==false and .author.login=="github-actions[bot]" and (.body|contains(env.SHA))' draft.json >/dev/null
+          id=$(jq -r '.id' draft.json)
+          echo "Borrador verificado $id"
+          if jq -e '(.assets|length)==0' draft.json >/dev/null; then
+            gh release upload "$TAG" "$FILE" --repo "$REPO"
+          fi
+          for try in 1 2 3 4 5; do
+            if gh api "repos/$REPO/releases/$id" | jq -e '.draft==true and .tag_name==env.TAG and (.assets|length)==1 and .assets[0].state=="uploaded" and .assets[0].name==env.FILE and .assets[0].size==47912854 and .assets[0].digest==("sha256:"+env.SHA)' >/dev/null; then
+              echo 'El borrador contiene el cliente firmado. Se conserva el canal anterior.'
+              exit 0
+            fi
+            sleep 4
+          done
+          exit 1

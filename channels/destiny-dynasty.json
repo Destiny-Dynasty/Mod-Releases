@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-dynasty-0.24.8",
-  "published_at": "2026-12-29T02:14:39Z",
+  "tag_name": "mod-destiny-dynasty-0.24.9",
+  "published_at": "2026-12-29T03:50:07Z",
   "assets": [
     {
-      "name": "destiny-dynasty-0.24.8.jar",
-      "size": 47912854,
-      "digest": "sha256:d4c3493035103abd7ec5a4845ffccf76c7a513c5665a555690b00517e7f95c60",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-dynasty-0.24.8/destiny-dynasty-0.24.8.jar"
+      "name": "destiny-dynasty-0.24.9.jar",
+      "size": 47912931,
+      "digest": "sha256:40ccac44038681cdc4596e08013c1da84820ee01451d1347ce194e2d5a867efb",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-dynasty-0.24.9/destiny-dynasty-0.24.9.jar"
     }
   ]
 }

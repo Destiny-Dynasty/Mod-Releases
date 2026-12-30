@@ -1,0 +1,14 @@
+{
+  "draft": false,
+  "prerelease": false,
+  "tag_name": "mod-destiny-media-0.1.0",
+  "published_at": "2026-12-30T02:26:11Z",
+  "assets": [
+    {
+      "name": "destiny-media-0.1.0.jar",
+      "size": 218620592,
+      "digest": "sha256:fe88026148eaa7e0874e8b7b90a5b37789c259a262f3336a165b0c38f6cd129b",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-media-0.1.0/destiny-media-0.1.0.jar"
+    }
+  ]
+}

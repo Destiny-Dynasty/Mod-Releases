@@ -1,14 +1,14 @@
 {
   "draft": false,
   "prerelease": false,
-  "tag_name": "mod-destiny-media-0.1.14",
-  "published_at": "2026-12-31T08:51:18Z",
+  "tag_name": "mod-destiny-media-0.1.15",
+  "published_at": "2026-12-31T09:46:10Z",
   "assets": [
     {
-      "name": "destiny-media-0.1.14.jar",
-      "size": 218846843,
-      "digest": "sha256:fc1aab6464a15699f70233fc9af174371476ab6d80b38871e29e330d4fd37396",
-      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-media-0.1.14/destiny-media-0.1.14.jar"
+      "name": "destiny-media-0.1.15.jar",
+      "size": 218855315,
+      "digest": "sha256:310b65ee0c31998a3efd24d4c79cc5a5d0d0d8c0d2d1b15a0e2d2ae48f000b7e",
+      "browser_download_url": "https://github.com/Destiny-Dynasty/Mod-Releases/releases/download/mod-destiny-media-0.1.15/destiny-media-0.1.15.jar"
     }
   ]
 }
